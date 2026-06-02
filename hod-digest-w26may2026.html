@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HoD Weekly Digest — Nourish</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff80;
+      --surface-solid: #ffffff;
+      --surface-2: #ffffff;
+      --border: #e2e5ec;
+      --border-hover: #c4c9d8;
+      --text: #1a202c;
+      --text-muted: #64748b;
+      --text-subtle: #94a3b8;
+      --red: #c53030;
+      --red-dim: rgba(197,48,48,0.06);
+      --red-border: rgba(197,48,48,0.25);
+      --amber: #b45309;
+      --amber-dim: rgba(180,83,9,0.07);
+      --amber-border: rgba(180,83,9,0.25);
+      --green: #276749;
+      --green-dim: rgba(39,103,73,0.07);
+      --green-border: rgba(39,103,73,0.22);
+      --blue: #1d4ed8;
+      --blue-dim: rgba(29,78,216,0.07);
+      --purple: #6d28d9;
+      --purple-dim: rgba(109,40,217,0.07);
+      --accent: #4f46e5;
+      --accent-2: #7c3aed;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      height: 52px;
+      padding: 0 24px;
+      background: rgba(247,248,250,0.95);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .logo span { color: var(--text-muted); font-weight: 400; }
+
+    .header-divider { width: 1px; height: 20px; background: var(--border); }
+
+    .header-week {
+      font-size: 13px;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    /* ── WEEK TABS ── */
+    .week-nav {
+      display: flex;
+      gap: 3px;
+      padding: 8px 24px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .week-nav::-webkit-scrollbar { display: none; }
+
+    .wt {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      background: transparent;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      font-family: inherit;
+    }
+
+    .wt:hover { background: rgba(255,255,255,0.04); color: var(--text); }
+
+    .wt.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white;
+      font-weight: 500;
+      border-color: transparent;
+    }
+
+    .wt .badge-new {
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--red);
+      color: #1a0a0a;
+      padding: 1px 5px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── LAYOUT ── */
+    .layout {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 24px 100px;
+    }
+
+    .week-page { display: none; }
+    .week-page.active { display: block; }
+
+    /* ── WEEK HEADER ── */
+    .week-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .week-title {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+    }
+
+    .week-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .week-meta a { color: var(--blue); text-decoration: none; }
+    .week-meta a:hover { text-decoration: underline; }
+
+    /* ── SECTION HEADERS ── */
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin: 36px 0 14px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── CALLOUT ── */
+    .callout-urgent {
+      background: var(--red-dim);
+      border: 1px solid var(--red-border);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+    }
+
+    .callout-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--red);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+
+    .callout-urgent ul { padding-left: 20px; }
+
+    .callout-urgent li {
+      margin-bottom: 8px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .callout-urgent li:last-child { margin-bottom: 0; }
+
+    /* ── DECISIONS ── */
+    .decisions-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) { .decisions-grid { grid-template-columns: 1fr; } }
+
+    .decision-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+      transition: border-color 0.15s;
+    }
+
+    .decision-card:hover { border-color: var(--border-hover); }
+
+    .dec-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      background: var(--blue-dim);
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .dec-body strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .dec-body p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* ── PRIORITIES ── */
+    .priority-section { margin-bottom: 12px; }
+
+    .pri-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pri-label.critical { color: var(--red); }
+    .pri-label.high { color: var(--amber); }
+
+    .pri-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-left: 3px solid;
+      border-radius: 0 8px 8px 0;
+      padding: 11px 15px;
+      margin-bottom: 6px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .pri-item.critical { border-left-color: var(--red); }
+    .pri-item.high { border-left-color: var(--amber); }
+
+    .pri-item-body strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .pri-item-body p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .pri-item-body a {
+      color: var(--blue);
+      text-decoration: none;
+      font-size: 11px;
+    }
+
+    .pri-item-body a:hover { text-decoration: underline; }
+
+    /* ── SIGNALS TABLE ── */
+    .signals-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+
+    table.signals {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    table.signals th {
+      padding: 10px 14px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    table.signals td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    table.signals tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge.red { background: #fff1f1; color: var(--red); border: 1px solid var(--red-border); }
+    .badge.amber { background: #fffbeb; color: var(--amber); border: 1px solid var(--amber-border); }
+    .badge.green { background: #f0fdf4; color: var(--green); border: 1px solid var(--green-border); }
+    .badge.grey { background: #f1f5f9; color: var(--text-muted); border: 1px solid var(--border); }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 10px;
+    }
+
+    .card.red-border { border-color: var(--red-border); }
+    .card.amber-border { border-color: var(--amber-border); }
+    .card.green-bg { background: var(--green-dim); }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .card-header strong { font-size: 14px; font-weight: 600; }
+
+    .card ul, .card ol { padding-left: 20px; margin: 0; }
+
+    .card li { font-size: 13px; margin-bottom: 6px; line-height: 1.55; }
+    .card li:last-child { margin-bottom: 0; }
+
+    .card p { font-size: 13px; margin: 0 0 6px; }
+    .card p:last-child { margin-bottom: 0; }
+
+    .implication {
+      font-size: 12px;
+      color: var(--blue);
+      font-style: italic;
+      margin-top: 12px !important;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    blockquote {
+      margin: 6px 0;
+      padding: 6px 12px;
+      border-left: 3px solid var(--border-hover);
+      color: var(--text-muted);
+      font-style: italic;
+      font-size: 12.5px;
+    }
+
+    /* ── RISKS ── */
+    .risk-item {
+      display: flex;
+      gap: 14px;
+      padding: 13px 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .risk-icon { font-size: 18px; line-height: 1.3; min-width: 22px; }
+
+    .risk-body strong { display: block; font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+
+    .risk-body p { font-size: 12px; color: var(--text-muted); margin: 0; line-height: 1.5; }
+
+    /* ── TEAM GRID ── */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 8px;
+    }
+
+    .team-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .team-card.amber-border { border-color: var(--amber-border); }
+    .team-card.green-bg { background: var(--green-dim); border-color: var(--green-border); }
+
+    .team-card strong { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+
+    .team-card p { font-size: 12px; color: var(--text-muted); margin: 0; line-height: 1.5; }
+
+    /* ── SIGNAL WATCH ── */
+    .signal-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-subtle);
+      margin: 20px 0 8px;
+    }
+
+    .signal-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin-bottom: 6px;
+      transition: border-color 0.15s;
+    }
+
+    .signal-item:hover { border-color: var(--border-hover); }
+
+    .signal-source {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-subtle);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .signal-title {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--blue);
+      text-decoration: none;
+      margin-bottom: 5px;
+      line-height: 1.4;
+    }
+
+    .signal-title:hover { text-decoration: underline; }
+
+    .signal-why {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    /* ── ACTIONS ── */
+    .action-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin: 20px 0 8px;
+    }
+
+    .action-list { display: flex; flex-direction: column; gap: 6px; }
+
+    .action-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 11px 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      transition: border-color 0.15s;
+    }
+
+    .action-item:hover { border-color: var(--border-hover); }
+
+    .action-icon { font-size: 15px; min-width: 20px; line-height: 1.5; }
+
+    .action-item strong { font-weight: 600; }
+
+    .action-item p { font-size: 12px; color: var(--text-muted); margin: 2px 0 0; }
+
+    /* ── ARCHIVE PAGE ── */
+    .archive-list {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .archive-entry {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .archive-entry:last-child { border-bottom: none; }
+    .archive-entry:hover { background: rgba(255,255,255,0.03); }
+
+    .archive-entry-icon { font-size: 20px; min-width: 28px; }
+
+    .archive-entry-meta { flex: 1; }
+
+    .archive-entry-meta strong { display: block; font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+
+    .archive-entry-meta p { font-size: 12px; color: var(--text-muted); margin: 0; }
+
+    .archive-entry-arrow { color: var(--text-subtle); font-size: 16px; }
+
+    .archive-placeholder {
+      padding: 20px;
+      font-size: 13px;
+      color: var(--text-subtle);
+      font-style: italic;
+    }
+
+    /* ── SUB-HEADER ── */
+    h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 20px 0 10px;
+      letter-spacing: -0.01em;
+    }
+
+    h3:first-child { margin-top: 0; }
+
+    /* ── DIVIDER ── */
+    .divider { border: none; border-top: 1px solid var(--border); margin: 30px 0; }
+
+    /* ── LINKS ── */
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── SCROLL TO TOP ── */
+    .back-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 40px;
+      font-size: 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-family: inherit;
+    }
+
+    .back-top:hover { border-color: var(--border-hover); color: var(--text); }
+
+    @media (max-width: 640px) {
+      .layout { padding: 16px 16px 80px; }
+      .week-title { font-size: 20px; }
+      .site-header { padding: 0 16px; }
+      .week-nav { padding: 8px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo">HoD Digest <span>/ Nourish</span></div>
+  <div class="header-divider"></div>
+  <div class="header-week" id="active-week-label">W/C 26 May 2026</div>
+</header>
+
+<nav class="week-nav">
+  <button class="wt active" onclick="showWeek('w26may', 'W/C 26 May 2026', this)">
+    📋 W/C 26 May 2026 <span class="badge-new">Latest</span>
+  </button>
+  <button class="wt" onclick="showWeek('archive', 'Archive', this)">
+    📁 Archive
+  </button>
+</nav>
+
+<div class="layout">
+
+  <!-- ════════════════════════════════════════
+       WEEK: 26 May – 1 Jun 2026
+  ════════════════════════════════════════ -->
+  <div class="week-page active" id="w26may">
+
+    <div class="week-header">
+      <div>
+        <div class="week-title">📋 Week of 26 May – 1 Jun 2026</div>
+        <div class="week-meta">
+          Sourced from Notion · Updated 2 Jun 2026 ·
+          <a href="https://www.notion.so/37380408d1b28168b75cf5068a95545d" target="_blank">View in Notion ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── IMMEDIATE ATTENTION ── -->
+    <div class="callout-urgent">
+      <div class="callout-header">🚨 Requires Immediate Attention</div>
+      <ul>
+        <li><strong>Empower Android — zero Pendo data for 2+ consecutive weeks.</strong> Instrumentation is broken or the app has no users. Engineering must investigate now — no design or product decisions can be made blind.</li>
+        <li><strong>Beacon v0 prototype is now due.</strong> DC requested Pulse-aligned screens 1–2 weeks from the 26 May stewardship session. You are in that window — produce 2–4 low-fi RM screens this week.</li>
+        <li><strong>Customer Login designs are blocked.</strong> Mid-June delivery requires PM requirements now. Chase today.</li>
+        <li><strong>Beacon SMT demo (end of June) — success metrics not yet agreed.</strong> Push NA for acceptance criteria this week.</li>
+      </ul>
+    </div>
+
+    <!-- ── DECISIONS ── -->
+    <div class="section-label">✅ Decisions Needed From You</div>
+
+    <div class="decisions-grid">
+      <div class="decision-card">
+        <div class="dec-num">1</div>
+        <div class="dec-body">
+          <strong>Beacon — LLM sign-off ownership</strong>
+          <p>Who approves final demo content and LLM outputs? Recommend confirming Design + Legal + Product.</p>
+        </div>
+      </div>
+      <div class="decision-card">
+        <div class="dec-num">2</div>
+        <div class="dec-body">
+          <strong>Beacon — data authorisation</strong>
+          <p>Which customer datasets are cleared for the SMT demo? Confirm rights for Lifeways and MAJ before engineering uses them.</p>
+        </div>
+      </div>
+      <div class="decision-card">
+        <div class="dec-num">3</div>
+        <div class="dec-body">
+          <strong>Beacon — guardrail minimum</strong>
+          <p>Agree the minimum viable guardrail list: PII redaction, hallucination checks, evidence links, design sign-off per release.</p>
+        </div>
+      </div>
+      <div class="decision-card">
+        <div class="dec-num">4</div>
+        <div class="dec-body">
+          <strong>Beacon — success definition</strong>
+          <p>Confirm 2–3 measurable outcomes for the SMT demo with NA (e.g. QD time saved, LLM trust metric, slide export working).</p>
+        </div>
+      </div>
+      <div class="decision-card">
+        <div class="dec-num">5</div>
+        <div class="dec-body">
+          <strong>Customer Login — scope</strong>
+          <p>Confirm platform-wide login as the committed direction for this release.</p>
+        </div>
+      </div>
+      <div class="decision-card">
+        <div class="dec-num">6</div>
+        <div class="dec-body">
+          <strong>Customer Login — messaging</strong>
+          <p>Confirm broad, hard-coded (non-personalised) messaging is acceptable for v1.</p>
+        </div>
+      </div>
+      <div class="decision-card" style="grid-column: 1 / -1;">
+        <div class="dec-num">7</div>
+        <div class="dec-body">
+          <strong>Empower Android — escalation path</strong>
+          <p>Who owns the Pendo tracking gap? Confirm and log.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PRIORITIES ── -->
+    <div class="section-label">🎯 Top Priorities This Week</div>
+
+    <div class="priority-section">
+      <div class="pri-label critical">‼ Critical</div>
+      <div class="pri-item critical">
+        <div class="pri-item-body">
+          <strong>Beacon v0 Figma scaffold</strong>
+          <p>2–4 screens, RM persona, Pulse-aligned. Needed for engineering to begin JSON/LLM hookup. <a href="https://www.notion.so/36080408d1b280389961fc265eaa17cf" target="_blank">→ Project Stewardship</a></p>
+        </div>
+      </div>
+      <div class="pri-item critical">
+        <div class="pri-item-body">
+          <strong>Design–tech alignment session — ZS + DC + Eng lead</strong>
+          <p>Close the integration gap; agree Pulse → Beacon component mapping. <a href="https://www.notion.so/36c80408d1b280e5902dcfa93963697d" target="_blank">→ DC Intro</a></p>
+        </div>
+      </div>
+      <div class="pri-item critical">
+        <div class="pri-item-body">
+          <strong>Plan 'Timeline' Solution for Pulse</strong>
+          <p>Critical, not started. Due 10–30 Jun. <a href="https://www.notion.so/35380408d1b280ddbea1cf839a3937b2" target="_blank">→ Planner item</a></p>
+        </div>
+      </div>
+      <div class="pri-item critical">
+        <div class="pri-item-body">
+          <strong>Plan Prod IA Conversation/s — Blueprint</strong>
+          <p>Critical, not started. Due 10–30 Jun. <a href="https://www.notion.so/34480408d1b280e3a425fdff24c1ad63" target="_blank">→ Planner item</a></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="priority-section">
+      <div class="pri-label high">⬆ High</div>
+      <div class="pri-item high">
+        <div class="pri-item-body">
+          <strong>Customer Login designs</strong>
+          <p>Blocked on PM requirements. Designs due mid-June. <a href="https://www.notion.so/36e80408d1b28070ae43c09ced8c7689" target="_blank">→ Customer First Impressions</a></p>
+        </div>
+      </div>
+      <div class="pri-item high">
+        <div class="pri-item-body">
+          <strong>Sr Prod Designer hiring</strong>
+          <p>Agree sprint approach, confirm HH screening involvement. Alex off for one week in June. <a href="https://www.notion.so/36680408d1b280df810df11e40bc8a73" target="_blank">→ Sr Prod Designer Brief</a></p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ── PRODUCT SIGNALS TABLE ── -->
+    <div class="section-label">📊 Product &amp; Usage Signals — w/c 25 May</div>
+
+    <div class="signals-wrap">
+      <table class="signals">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Active Users</th>
+            <th>Δ Users</th>
+            <th>Δ Events</th>
+            <th>Avg Time / Day</th>
+            <th>Signal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>BC Web</strong></td>
+            <td>62,706</td>
+            <td style="color:var(--red)">−5.0%</td>
+            <td style="color:var(--red)">−8.5%</td>
+            <td>45.9 min</td>
+            <td><span class="badge amber">⚠️ Watch</span></td>
+          </tr>
+          <tr>
+            <td><strong>BCaH iOS</strong></td>
+            <td>284</td>
+            <td style="color:var(--green)">+1.1%</td>
+            <td style="color:var(--red)">−1.8%</td>
+            <td>42.5 min</td>
+            <td><span class="badge green">✅ Stable</span></td>
+          </tr>
+          <tr>
+            <td><strong>BCaH Android</strong></td>
+            <td>315</td>
+            <td style="color:var(--green)">+2.3%</td>
+            <td>flat</td>
+            <td>48.0 min</td>
+            <td><span class="badge green">✅ Stable</span></td>
+          </tr>
+          <tr>
+            <td><strong>Empower Web</strong></td>
+            <td>12,223</td>
+            <td style="color:var(--red)">−4.2%</td>
+            <td style="color:var(--red)">−12.0%</td>
+            <td>68.5 min</td>
+            <td><span class="badge amber">⚠️ Concern</span></td>
+          </tr>
+          <tr>
+            <td><strong>Empower iOS</strong></td>
+            <td>21,333</td>
+            <td style="color:var(--red)">−1.4%</td>
+            <td>flat</td>
+            <td>36.5 min ↑</td>
+            <td><span class="badge green">✅ Strong</span></td>
+          </tr>
+          <tr>
+            <td><strong>Empower Android</strong></td>
+            <td>0</td>
+            <td>—</td>
+            <td>—</td>
+            <td>—</td>
+            <td><span class="badge red">🚨 Data gap</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:var(--text-muted);margin-top:8px;">📌 <strong style="color:var(--text)">BC Web pages to watch:</strong> Client List · Care/Support Plan (both variants) · Select Interaction Type · Messages</p>
+
+    <hr class="divider">
+
+    <!-- ── WHAT HAS CHANGED ── -->
+    <div class="section-label">📉 What Has Changed</div>
+
+    <h3>Pendo Insights — Week of 25–31 May</h3>
+
+    <div class="card amber-border">
+      <div class="card-header">
+        <strong>Better Care Web</strong>
+        <span class="badge amber">⚠️ Moderate dip</span>
+      </div>
+      <p>Active users down 5.0% (66,039 → 62,706); total events down 8.5% (143.8M → 131.6M); average daily time nearly flat (−1.4%, 46.6 → 45.9 min). Most significant declines in core high-frequency workflows:</p>
+      <ul style="margin-top:8px">
+        <li><strong>Client List:</strong> −9.45% (3.9M → 3.5M clicks) — entry-point page; downstream effects likely</li>
+        <li><strong>Care/Support Plan (Multiple):</strong> −17.54% (2.1M → 1.7M clicks) — substantial; possible friction or seasonal shift</li>
+        <li><strong>Care/Support Plan (Single):</strong> −16.02% (569K → 478K clicks) — reinforces the care planning concern</li>
+        <li><strong>Select Interaction Type:</strong> −7.31% — fewer interactions logged, or users finding workarounds</li>
+        <li><strong>Messages:</strong> −11.49% — possible drop in internal care team coordination</li>
+      </ul>
+      <p class="implication">Design implication: If declines continue this week, initiate a rapid qualitative research sprint focused on care planning and client list workflows. The pattern suggests accumulating friction, not a one-off dip.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <strong>Better Care at Home</strong>
+        <span class="badge green">✅ Stable</span>
+      </div>
+      <p>iOS: +1.1% users, minor depth dip (−1.8% events). Android: +2.3% users, flat events. No acute concerns. Focus design attention on BC Web first.</p>
+    </div>
+
+    <div class="card amber-border">
+      <div class="card-header">
+        <strong>Empower Web</strong>
+        <span class="badge amber">⚠️ Notable softening</span>
+      </div>
+      <p>Active users down 4.2% (12,756 → 12,223); events down 12.0% (64.7M → 56.9M); avg daily time stable (−2.0%). Activity fell significantly faster than user count — users are doing less once in the app. Higher concern than BCaH mobile.</p>
+      <p class="implication">Design implication: Possible UX friction in key workflows. Worth prioritising investigation if trend holds next week.</p>
+    </div>
+
+    <div class="card green-bg">
+      <div class="card-header">
+        <strong>Empower iOS</strong>
+        <span class="badge green">✅ Strong</span>
+      </div>
+      <p>Active users essentially flat (21,333, −1.4%). Events flat. Avg daily time up +4.0% (35.1 → 36.5 min). Strong performance and consistent retention. <strong>Use this as an internal benchmark</strong> — identify what design patterns here are working and consider cross-product applications.</p>
+    </div>
+
+    <div class="card red-border">
+      <div class="card-header">
+        <strong>Empower Android</strong>
+        <span class="badge red">🚨 Critical data gap</span>
+      </div>
+      <p>Zero active users and zero events for two consecutive weeks. Cannot make any design or product decisions for this product. Immediate engineering investigation required.</p>
+    </div>
+
+    <h3>HM Insights — 1 June 2026</h3>
+
+    <div class="card">
+      <p style="color:var(--text-muted);font-size:12px;margin-bottom:12px">Top 5 themes from this cycle of user research · <a href="https://www.notion.so/37280408d1b28064a100ff1ef20ca93e" target="_blank">Source ↗</a></p>
+      <ol>
+        <li style="margin-bottom:10px">
+          <strong>Consolidated, actionable insights</strong> — users want summarised lessons learned and trend analysis, not per-record manual review. CQC evidence compliance is a strong driver.
+          <blockquote>"You need that next step where it does summaries of lessons learned and consolidates it into something the business can take away."</blockquote>
+        </li>
+        <li style="margin-bottom:10px">
+          <strong>Reporting overhaul</strong> — current reports seen as unwieldy and not fit for purpose.
+          <blockquote>"It's 94 pages long of rubbish and all I need is three lines."</blockquote>
+        </li>
+        <li style="margin-bottom:10px">
+          <strong>Intuitive, role-based workflows</strong> — complexity and lack of prompts are major pain points, especially for new users. <em>"If people still don't understand after training, it needs to be more intuitive in the product."</em>
+        </li>
+        <li style="margin-bottom:10px">
+          <strong>Prioritised action plans</strong> — managers need to surface and act on high-priority items from large, overwhelming action lists.
+        </li>
+        <li>
+          <strong>Trend analysis and early warning</strong> — strong desire for automatic issue/trend detection before incidents escalate to serious harm.
+        </li>
+      </ol>
+      <p class="implication">Design implication: Prioritise consolidated, filterable summary views; role-based workflows with clear prompts; in-system AI summarisation with data protection treatment visible to users.</p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ── RISKS & BLOCKERS ── -->
+    <div class="section-label">⚠️ Risks &amp; Blockers</div>
+
+    <div class="risk-item">
+      <div class="risk-icon">🚨</div>
+      <div class="risk-body">
+        <strong>Empower Android — zero Pendo data (2+ weeks)</strong>
+        <p>Design and product are blind to this product. Immediate engineering investigation needed.</p>
+      </div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-icon">⚠️</div>
+      <div class="risk-body">
+        <strong>BC Web core workflow decline</strong>
+        <p>Client List and Care/Support Plan usage falling week-on-week. If the trend continues next week, initiate a qualitative research sprint.</p>
+      </div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-icon">⚠️</div>
+      <div class="risk-body">
+        <strong>Beacon — design-tech alignment still unresolved</strong>
+        <p>ZS↔DC integration gap not yet closed. Pulse design system risks being ignored in the demo build. You must own interaction, copy, and component sign-off — don't be a passive observer.</p>
+      </div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-icon">⚠️</div>
+      <div class="risk-body">
+        <strong>Beacon — governance not locked</strong>
+        <p>No agreed data-use rights for Lifeways/MAJ; no confirmed POC success metrics; no guardrail sign-off. All are blockers for engineering to proceed safely.</p>
+      </div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-icon">⚠️</div>
+      <div class="risk-body">
+        <strong>Beacon — timeline pressure</strong>
+        <p>SMT demo is end of June. Figma scaffold, guardrails checklist, and alignment session all need to happen this week to stay on track.</p>
+      </div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-icon">⚠️</div>
+      <div class="risk-body">
+        <strong>Customer Login — blocked</strong>
+        <p>Mid-June design delivery requires PM requirements immediately. Currently stalled.</p>
+      </div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-icon">⚠️</div>
+      <div class="risk-body">
+        <strong>Team capacity</strong>
+        <p>AP particularly stretched (turned down meetings; AI exploration paused). ZK navigating dual-team pressures. Design occasionally receiving work at a too-advanced stage — reduces ability to shape outcomes. Pattern to address.</p>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ── TEAM & DELIVERY ── -->
+    <div class="section-label">👥 Team &amp; Delivery</div>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <strong>JB onboarding</strong>
+        <p>Largely complete. All intro meetings done, ceremonies set up (Standup, Spotlight, Pulse Lab, Guerilla Sprints, Quarterly Retro), Figma access confirmed. Outstanding: schedule fortnightly 121s, create Notion 121 pages.</p>
+      </div>
+      <div class="team-card">
+        <strong>Sr Prod Designer hiring</strong>
+        <p>Brief drafted 20 May. Next: confirm HH involvement in screening; agree sprint format (suggested: 3-week sprints, 2 roles at a time); Alex off one week in June.</p>
+      </div>
+      <div class="team-card amber-border">
+        <strong>Team Retro signals — 29 May ⚠️</strong>
+        <p>Learning capacity is down. Org mission clarity is blurring. Design being given work at a too-advanced stage. PMs using AI tools to advance designs without design involvement — a growing pattern to address.</p>
+      </div>
+      <div class="team-card green-bg">
+        <strong>Positive signals ✅</strong>
+        <p>Team cohesion is strong. Support culture is good. Triad working well in some squads. Pulse sessions valued for learning.</p>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ── CUSTOMER & USER THEMES ── -->
+    <div class="section-label">🗣️ Customer &amp; User Themes</div>
+
+    <h3>Customer Login / First Impressions — 28 May</h3>
+    <div class="card">
+      <ul>
+        <li>Platform-wide login direction agreed. Rails constraints confirmed — build will be design-system-aligned, not a new tech stack.</li>
+        <li>Customers resistant to product-named cross-linking. "Transparency" label in BC nav causing issues with customers. Recommendation: name features by capability, not product name — better fit for customer comfort, particularly in home care.</li>
+        <li>Empower wanting to be visible in side menu as a switch capability — your position on this is TBC.</li>
+        <li>Timeline: designs from ZS by mid-June; Sep rollout.</li>
+      </ul>
+    </div>
+
+    <h3>Beacon — Initial Customer Discovery</h3>
+    <div class="card">
+      <ul>
+        <li>Salutem provided ~50 FAQ items from quality managers, mostly focused on safety-critical information.</li>
+        <li>Discovery calls with Lifeways and Salutem scheduled for 30 May — check outcomes if not yet debriefed.</li>
+        <li>Registered Manager confirmed as initial priority persona; Director of Quality/Compliance as secondary.</li>
+      </ul>
+    </div>
+
+    <h3>HM Users</h3>
+    <div class="card">
+      <p>Consolidated reporting and in-system AI summarisation are the loudest themes. Data protection is a genuine concern — external tools are not trusted. Users strongly prefer in-system solutions.</p>
+    </div>
+
+    <h3>BC/Empower Users — Pendo signals</h3>
+    <div class="card">
+      <p>Declining engagement with Care/Support Plan and Client List suggests potential friction worth investigating qualitatively if the trend holds next week.</p>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ── SIGNAL WATCH ── -->
+    <div class="section-label">📡 Signal Watch</div>
+
+    <div class="signal-group-label">Product Design &amp; AI in UX</div>
+
+    <div class="signal-item">
+      <div class="signal-source">Medium · John Maeda</div>
+      <a href="https://johnmaeda.medium.com/design-in-tech-report-2026-from-ux-to-ax-f9d83164f4d2" class="signal-title" target="_blank">Design in Tech Report 2026: From UX to AX</a>
+      <div class="signal-why">Why it matters: Maeda reframes the discipline as "Agent Experience." Sets the strategic framing for Beacon's direction and how to talk about it internally and with stakeholders.</div>
+    </div>
+
+    <div class="signal-item">
+      <div class="signal-source">Figma Blog</div>
+      <a href="https://www.figma.com/blog/design-systems-ai-mcp/" class="signal-title" target="_blank">Design Systems And AI: Why MCP Servers Are The Unlock</a>
+      <div class="signal-why">Why it matters: Figma's own perspective on the MCP workflow you've started building. Validation and a useful checklist; also useful context for your conversation with DC.</div>
+    </div>
+
+    <div class="signal-item">
+      <div class="signal-source">Anthropic</div>
+      <a href="https://www.anthropic.com/news/claude-design-anthropic-labs" class="signal-title" target="_blank">Claude Design by Anthropic Labs</a>
+      <div class="signal-why">Why it matters: New AI-assisted design tooling. Monitor for governance and workflow implications; relevant to how DC and engineering may use AI-generated UI without design oversight.</div>
+    </div>
+
+    <div class="signal-group-label">Care &amp; Social Care Sector</div>
+
+    <div class="signal-item">
+      <div class="signal-source">Public Sector Executive</div>
+      <a href="https://www.publicsectorexecutive.com/articles/government-sets-out-plan-biggest-childrens-social-care-overhaul-generation" class="signal-title" target="_blank">Government plans biggest children's social care overhaul in a generation</a>
+      <div class="signal-why">Why it matters: Signals ongoing regulatory context — CQC, evidence requirements, inspections — that directly shapes customer priorities.</div>
+    </div>
+
+    <div class="signal-item">
+      <div class="signal-source">UK Parliament · Live this week — 3 June</div>
+      <a href="https://committees.parliament.uk/event/27326" class="signal-title" target="_blank">Human Rights of Children in Social Care — oral evidence</a>
+      <div class="signal-why">Why it matters: Parliamentary scrutiny of care outcomes; potential downstream effects on inspection regimes and what providers must demonstrate.</div>
+    </div>
+
+    <div class="signal-item">
+      <div class="signal-source">LaingBuisson</div>
+      <a href="https://www.laingbuissonevents.com/social-care-summit/" class="signal-title" target="_blank">Social Care Summit 2026</a>
+      <div class="signal-why">Why it matters: Policy, commissioning, and digital transformation signals. Track for customer context and competitor positioning.</div>
+    </div>
+
+    <div class="signal-group-label">Competitor Watch</div>
+
+    <div class="signal-item">
+      <div class="signal-source">Person Centred Software · Feb 2026</div>
+      <a href="https://personcentredsoftware.com/resources/pcs-vs-nourish" class="signal-title" target="_blank">PCS — fresh modern UI update</a>
+      <div class="signal-why">Why it matters: Direct competitor to BC/BCaH in the care home space. Worth checking how their care planning positioning compares to your current design direction.</div>
+    </div>
+
+    <div class="signal-item">
+      <div class="signal-source">Birdie</div>
+      <a href="https://www.birdie.care/blog/best-care-management-platforms" class="signal-title" target="_blank">Best Care Management Platforms for UK Home Care 2026</a>
+      <div class="signal-why">Why it matters: Birdie framing the competitive landscape on their own terms. A content and authority play worth monitoring.</div>
+    </div>
+
+    <div class="signal-group-label">Tools Worth Testing</div>
+
+    <div class="signal-item">
+      <div class="signal-source">Figma</div>
+      <a href="https://www.figma.com/solutions/ai-design-systems-generator/" class="signal-title" target="_blank">Figma Make: AI Design Systems Generator</a>
+      <div class="signal-why">Why it matters: Generate production-quality UI constrained to your actual design system. Could meaningfully accelerate Beacon v0 this week — worth a quick trial with Pulse components.</div>
+    </div>
+
+    <div class="signal-item">
+      <div class="signal-source">Digital Health</div>
+      <a href="https://healthee.com/news/33_top_digital_health_companies/" class="signal-title" target="_blank">Freed AI — clinical notes from conversations</a>
+      <div class="signal-why">Why it matters: Listens to care conversations and auto-generates structured records. A strong parallel to what Beacon aims to do for operational/quality managers — useful reference product and customer expectation-setter.</div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- ── SUGGESTED NEXT ACTIONS ── -->
+    <div class="section-label">➡️ Suggested Next Actions</div>
+
+    <div class="action-group-label">Immediate — this week</div>
+    <div class="action-list">
+      <div class="action-item">
+        <div class="action-icon">🚨</div>
+        <div>
+          <strong>Escalate Empower Android zero-data issue to engineering.</strong>
+          <p>Confirm tracking failure vs genuine non-adoption.</p>
+        </div>
+      </div>
+      <div class="action-item">
+        <div class="action-icon">📨</div>
+        <div>
+          <strong>Chase PMs for Customer Login requirements.</strong>
+          <p>Designs due mid-June. Can't start without reqs.</p>
+        </div>
+      </div>
+      <div class="action-item">
+        <div class="action-icon">🧩</div>
+        <div>
+          <strong>Book design–tech alignment session — ZS + DC + Sylwek/Eng lead.</strong>
+          <p>Agree Pulse → Beacon component mapping and scaffold brief.</p>
+        </div>
+      </div>
+      <div class="action-item">
+        <div class="action-icon">🗺️</div>
+        <div>
+          <strong>Produce minimal Figma scaffold for Beacon.</strong>
+          <p>2–4 RM persona screens, low fidelity, Pulse-aligned. Unblocks engineering.</p>
+        </div>
+      </div>
+      <div class="action-item">
+        <div class="action-icon">📋</div>
+        <div>
+          <strong>Draft Beacon guardrails checklist.</strong>
+          <p>PII redaction, hallucination checks, evidence links, design sign-off required per demo release.</p>
+        </div>
+      </div>
+      <div class="action-item">
+        <div class="action-icon">🎯</div>
+        <div>
+          <strong>Push NA to agree Beacon SMT demo success metrics.</strong>
+          <p>Get sign-off on 2–3 measurable targets before end of this week.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-group-label">Design leadership — this week</div>
+    <div class="action-list">
+      <div class="action-item">
+        <div class="action-icon">📊</div>
+        <div>
+          <strong>Monitor BC Web usage this week.</strong>
+          <p>If Client List / Care Planning declines continue, initiate qualitative research sprint.</p>
+        </div>
+      </div>
+      <div class="action-item">
+        <div class="action-icon">👁</div>
+        <div>
+          <strong>Review Empower iOS design patterns.</strong>
+          <p>Document what's working well; identify cross-product applications.</p>
+        </div>
+      </div>
+      <div class="action-item">
+        <div class="action-icon">🔖</div>
+        <div>
+          <strong>Confirm HH involvement in Sr Prod Designer screening.</strong>
+          <p>Agree approach given Alex's June absence.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-group-label">Medium-term — starting this week</div>
+    <div class="action-list">
+      <div class="action-item">
+        <div class="action-icon">📐</div>
+        <div>
+          <strong>Begin shaping Timeline Solution for Pulse.</strong>
+          <p>Due 10–30 Jun.</p>
+        </div>
+      </div>
+      <div class="action-item">
+        <div class="action-icon">🏗</div>
+        <div>
+          <strong>Begin shaping Product IA Conversation framework — Blueprint.</strong>
+          <p>Due 10–30 Jun.</p>
+        </div>
+      </div>
+      <div class="action-item">
+        <div class="action-icon">🤝</div>
+        <div>
+          <strong>Join at least one Beacon discovery call (Lifeways/Salutem).</strong>
+          <p>Coach interview framing and keep design in the room.</p>
+        </div>
+      </div>
+      <div class="action-item">
+        <div class="action-icon">💬</div>
+        <div>
+          <strong>Address the design process issue.</strong>
+          <p>The pattern of work arriving at an advanced stage before design is involved. Consider a short norm-setting conversation with relevant PMs.</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</button>
+
+  </div><!-- /w26may -->
+
+
+  <!-- ════════════════════════════════════════
+       ARCHIVE PAGE
+  ════════════════════════════════════════ -->
+  <div class="week-page" id="archive">
+
+    <div class="week-header">
+      <div>
+        <div class="week-title">📁 Digest Archive</div>
+        <div class="week-meta">All weeks · Sourced from Notion · Weekly HoD Digests database</div>
+      </div>
+    </div>
+
+    <div class="archive-list">
+      <div class="archive-entry" onclick="showWeek('w26may', 'W/C 26 May 2026', document.querySelector('.wt'))">
+        <div class="archive-entry-icon">📋</div>
+        <div class="archive-entry-meta">
+          <strong>Week of 26 May – 1 Jun 2026</strong>
+          <p>Beacon v0 due · Empower Android data gap · Customer Login blocked · SMT metrics unset · BC Web declining</p>
+        </div>
+        <div class="archive-entry-arrow">→</div>
+      </div>
+      <div class="archive-placeholder">
+        Future weeks will appear here as new digests are added to Notion.
+      </div>
+    </div>
+
+    <button class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Back to top</button>
+
+  </div><!-- /archive -->
+
+</div><!-- /layout -->
+
+<script>
+  function showWeek(id, label) {
+    document.querySelectorAll('.week-page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.wt').forEach(t => t.classList.remove('active'));
+
+    const page = document.getElementById(id);
+    if (page) page.classList.add('active');
+
+    const tabs = document.querySelectorAll('.wt');
+    if (id === 'archive') {
+      tabs[1].classList.add('active');
+    } else {
+      tabs[0].classList.add('active');
+    }
+
+    if (label) document.getElementById('active-week-label').textContent = label;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
